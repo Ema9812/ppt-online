@@ -7,9 +7,22 @@ require('dotenv').config();
 const { initializeApp, cert } = require('firebase-admin/app');
 const { getDatabase } = require('firebase-admin/database');
 
+// ==================== CARGA DE CREDENCIALES (MODIFICADO PARA RENDER) ====================
+let serviceAccount;
 let firebaseInitialized = false;
+
 try {
-  const serviceAccount = require('./firebase-credentials.json');
+  // Intentar cargar desde variable de entorno (Render)
+  if (process.env.FIREBASE_CREDENTIALS) {
+    serviceAccount = JSON.parse(process.env.FIREBASE_CREDENTIALS);
+    console.log('✅ Credenciales de Firebase cargadas desde variable de entorno (Render)');
+  } else {
+    // Fallback: cargar desde archivo local (desarrollo)
+    serviceAccount = require('./firebase-credentials.json');
+    console.log('✅ Credenciales de Firebase cargadas desde archivo local');
+  }
+
+  // Inicializar Firebase
   initializeApp({
     credential: cert(serviceAccount),
     databaseURL: process.env.FIREBASE_DATABASE_URL
@@ -17,7 +30,9 @@ try {
   firebaseInitialized = true;
   console.log('🔥 Firebase Realtime Database conectada correctamente');
 } catch (error) {
-  console.warn('⚠️ No se encontró firebase-credentials.json. Usando memoria local.');
+  console.warn('⚠️ Error al cargar credenciales de Firebase:', error.message);
+  console.warn('⚠️ Usando base de datos en MEMORIA (los datos se perderán al reiniciar)');
+  firebaseInitialized = false;
 }
 
 const database = firebaseInitialized ? getDatabase() : null;
@@ -111,7 +126,6 @@ async function getRoom(roomId) {
     console.log(`📦 getRoom: ${roomId} ->`, room ? '✅ encontrada' : '❌ no encontrada');
     
     if (room) {
-      // Asegurar que game y history existan
       if (!room.game) {
         room.game = {
           status: 'waiting',
@@ -138,7 +152,6 @@ async function getRoom(roomId) {
 async function saveRoom(roomId, room) {
   try {
     const db = getDB();
-    // Asegurar que history sea un array antes de guardar
     if (room.game && !room.game.history) {
       room.game.history = [];
     }
@@ -270,7 +283,7 @@ app.post('/api/rooms/:id/join', async (req, res) => {
   }
 });
 
-// ==================== ENDPOINT /play CORREGIDO ====================
+// ==================== ENDPOINT /play ====================
 app.post('/api/rooms/:id/play', async (req, res) => {
   console.log('🎯 Llegó solicitud a /play');
   try {
@@ -320,7 +333,6 @@ app.post('/api/rooms/:id/play', async (req, res) => {
 
       room.game.round += 1;
       
-      // Asegurar que history sea un array antes de usarlo
       if (!room.game.history) {
         room.game.history = [];
       }
@@ -361,7 +373,6 @@ app.post('/api/rooms/:id/play', async (req, res) => {
     });
   }
 });
-// ==================== FIN ENDPOINT /play ====================
 
 app.get('/api/rooms/:id/status', async (req, res) => {
   try {
@@ -385,8 +396,8 @@ app.get('/api/rooms/:id/status', async (req, res) => {
 app.listen(PORT, () => {
   console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
   if (!firebaseInitialized) {
-    console.log('📦 Usando base de datos en MEMORIA');
+    console.log('📦 Usando base de datos en MEMORIA (los datos se perderán al reiniciar)');
   } else {
-    console.log('🔥 Usando Firebase Realtime Database');
+    console.log('🔥 Usando Firebase Realtime Database (datos persistentes)');
   }
 });
