@@ -1,0 +1,168 @@
+{
+  "info": {
+    "_postman_id": "4ebf96ac-8381-48ab-960c-3fd9c2ab0588",
+    "name": "PPT Online API",
+    "description": "StartFragmentAPI para el juego Piedra, Papel o Tijera Online. Permite crear salas, unirse, jugar y ver el estado de las partidas.EndFragment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54417933"
+  },
+  "item": [
+    {
+      "name": "listar sala",
+      "request": {
+        "auth": {
+          "type": "inherit"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/rooms",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "rooms"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear sala",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"playerName\": \"Jugador1\"\r\n}Unirse a sala",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/rooms",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "rooms"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ver sala",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/rooms/84921232",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "rooms",
+            "84921232"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Unirse a sala",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"playerName\": \"Jugador2\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/rooms/84921232/join",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "rooms",
+            "84921232",
+            "join"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Jugar ronda",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"playerName\": \"Jugador1\",\r\n  \"choice\": \"piedra\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/rooms/84921232/play",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "rooms",
+            "84921232",
+            "play"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Estado de sala",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/rooms/84921232/status",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "rooms",
+            "84921232",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
